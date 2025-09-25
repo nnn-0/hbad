@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block title %}Register Worker - Smart Attendance System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2><i class="fas fa-hard-hat me-2"></i>Register Worker</h2>
+        <p class="text-muted">Register maintenance and support staff members</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-clipboard-list me-2"></i>Worker Information</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" id="register-form">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="full_name" class="form-label">Full Name *</label>
+                            <input type="text" class="form-control" id="full_name" name="full_name" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="username" class="form-label">Username *</label>
+                            <input type="text" class="form-control" id="username" name="username" required>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="email" name="email" placeholder="Optional">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="password" class="form-label">Password *</label>
+                            <input type="password" class="form-control" id="password" name="password" required>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="department" class="form-label">Work Area *</label>
+                            <select class="form-select" id="department" name="department" required>
+                                <option value="">Select Work Area</option>
+                                <option value="Maintenance">Maintenance</option>
+                                <option value="Cleaning">Cleaning</option>
+                                <option value="Security">Security</option>
+                                <option value="Gardening">Gardening</option>
+                                <option value="Kitchen">Kitchen/Canteen</option>
+                                <option value="Transport">Transport</option>
+                                <option value="Construction">Construction</option>
+                                <option value="Electrical">Electrical</option>
+                                <option value="Plumbing">Plumbing</option>
+                                <option value="General Labor">General Labor</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="branch" class="form-label">Location/Block</label>
+                            <input type="text" class="form-control" id="branch" name="branch" placeholder="e.g., Main Building, Hostel Block A">
+                        </div>
+                    </div>
+                    
+                    <input type="hidden" name="staff_type" value="worker">
+                    <input type="hidden" id="face_data" name="face_data">
+                    
+                    <div class="mb-3">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save me-2"></i>Register Worker
+                        </button>
+                        <a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-camera me-2"></i>Face Registration</h5>
+            </div>
+            <div class="card-body">
+                <div id="face-capture-container">
+                    <div class="camera-container">
+                        <video id="camera-feed" autoplay playsinline></video>
+                    </div>
+                    
+                    <div id="face-status" class="face-status"></div>
+                    
+                    <div class="capture-controls">
+                        <button id="capture-btn" class="capture-btn" onclick="captureFace()" disabled>
+                            <i class="fas fa-camera me-2"></i>Capture Face
+                        </button>
+                        <button id="retake-btn" class="btn btn-secondary" onclick="retakeFace()" style="display: none;">
+                            <i class="fas fa-redo me-2"></i>Retake
+                        </button>
+                    </div>
+                    
+                    <div class="instructions">
+                        <h6>Instructions:</h6>
+                        <ul>
+                            <li>Look directly at the camera</li>
+                            <li>Ensure good lighting on your face</li>
+                            <li>Keep your face centered in the frame</li>
+                            <li>Stay still when capturing</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='face_capture.js') }}"></script>
+{% endblock %}

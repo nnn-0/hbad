@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block title %}Register Non-Teaching Faculty - Smart Attendance System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2><i class="fas fa-user-plus me-2"></i>Register Non-Teaching Faculty</h2>
+        <p class="text-muted">Register administrative and support staff members</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-clipboard-list me-2"></i>Non-Teaching Faculty Information</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" id="register-form">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="full_name" class="form-label">Full Name *</label>
+                            <input type="text" class="form-control" id="full_name" name="full_name" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="username" class="form-label">Username *</label>
+                            <input type="text" class="form-control" id="username" name="username" required>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="email" class="form-label">Email *</label>
+                            <input type="email" class="form-control" id="email" name="email" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="password" class="form-label">Password *</label>
+                            <input type="password" class="form-control" id="password" name="password" required>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="department" class="form-label">Department *</label>
+                            <select class="form-select" id="department" name="department" required>
+                                <option value="">Select Department</option>
+                                <option value="Administration">Administration</option>
+                                <option value="Finance">Finance</option>
+                                <option value="HR">Human Resources</option>
+                                <option value="IT Support">IT Support</option>
+                                <option value="Library">Library</option>
+                                <option value="Accounts">Accounts</option>
+                                <option value="Registrar">Registrar</option>
+                                <option value="Admissions">Admissions</option>
+                                <option value="Placement">Placement</option>
+                                <option value="Student Affairs">Student Affairs</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="branch" class="form-label">Branch/Section</label>
+                            <input type="text" class="form-control" id="branch" name="branch" placeholder="e.g., Main Office, Finance Wing">
+                        </div>
+                    </div>
+                    
+                    <input type="hidden" name="staff_type" value="non_teaching_faculty">
+                    <input type="hidden" id="face_data" name="face_data">
+                    
+                    <div class="mb-3">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save me-2"></i>Register Non-Teaching Faculty
+                        </button>
+                        <a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-camera me-2"></i>Face Registration</h5>
+            </div>
+            <div class="card-body">
+                <div id="face-capture-container">
+                    <div class="camera-container">
+                        <video id="camera-feed" autoplay playsinline></video>
+                    </div>
+                    
+                    <div id="face-status" class="face-status"></div>
+                    
+                    <div class="capture-controls">
+                        <button id="capture-btn" class="capture-btn" onclick="captureFace()" disabled>
+                            <i class="fas fa-camera me-2"></i>Capture Face
+                        </button>
+                        <button id="retake-btn" class="btn btn-secondary" onclick="retakeFace()" style="display: none;">
+                            <i class="fas fa-redo me-2"></i>Retake
+                        </button>
+                    </div>
+                    
+                    <div class="instructions">
+                        <h6>Instructions:</h6>
+                        <ul>
+                            <li>Look directly at the camera</li>
+                            <li>Ensure good lighting on your face</li>
+                            <li>Keep your face centered in the frame</li>
+                            <li>Stay still when capturing</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='face_capture.js') }}"></script>
+{% endblock %}
